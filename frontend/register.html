@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - NOVE CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .password-strength {
+      height: 4px;
+      background: var(--gray-200);
+      border-radius: 2px;
+      margin-top: 0.5rem;
+      overflow: hidden;
+    }
+    
+    .password-strength-bar {
+      height: 100%;
+      width: 0;
+      transition: all 0.3s;
+    }
+    
+    .strength-weak { background: var(--danger); width: 33.33%; }
+    .strength-medium { background: var(--warning); width: 66.66%; }
+    .strength-strong { background: var(--success); width: 100%; }
+    
+    .terms-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    
+    .terms-checkbox input {
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <i class="fas fa-briefcase"></i>
+      <span>NOVE CONNECT</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="post-job.html" id="postJobLink">Post Job</a>
+      <a href="profile.html" id="profileLink">Profile</a>
+      <a href="help.html">Help</a>
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="register.html" id="registerLink" class="active">Register</a>
+      <button class="btn-logout" id="logoutBtn" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="form-container fade-in">
+      <h1 class="form-title">Create Your Account</h1>
+      <p style="text-align: center; color: var(--gray-600); margin-bottom: 2rem;">
+        Join thousands of Ugandans finding their dream jobs
+      </p>
+      
+      <!-- Role Selection -->
+      <div class="role-selector">
+        <div class="role-card" id="seekerRole" onclick="selectRole('seeker')">
+          <i class="fas fa-user-graduate"></i>
+          <h3>Job Seeker</h3>
+          <p>Find jobs and connect with employers</p>
+        </div>
+        <div class="role-card" id="employerRole" onclick="selectRole('employer')">
+          <i class="fas fa-building"></i>
+          <h3>Employer</h3>
+          <p>Post jobs and find talent</p>
+        </div>
+      </div>
+      
+      <input type="hidden" id="userRole" value="">
+      
+      <!-- Registration Form -->
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-user"></i> Full Name</label>
+          <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+          <div class="form-error" id="fullNameError">Full name is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-envelope"></i> Email Address</label>
+          <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+          <div class="form-error" id="emailError">Valid email is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-lock"></i> Password</label>
+          <input type="password" class="form-control" id="password" placeholder="Create a password" required>
+          <div class="password-strength">
+            <div class="password-strength-bar" id="passwordStrength"></div>
+          </div>
+          <small style="color: var(--gray-500);">Must be at least 6 characters</small>
+          <div class="form-error" id="passwordError">Password must be at least 6 characters</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fab fa-whatsapp"></i> WhatsApp Number</label>
+          <input type="tel" class="form-control" id="whatsapp" placeholder="+256 700 000000" required>
+          <div class="form-error" id="whatsappError">WhatsApp number is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-phone"></i> Direct Contact Number</label>
+          <input type="tel" class="form-control" id="directContact" placeholder="+256 700 000000" required>
+          <div class="form-error" id="directContactError">Contact number is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-map-marker-alt"></i> Location (City/District)</label>
+          <select class="form-control" id="location" required>
+            <option value="">Select your location</option>
+            <option value="Kampala">Kampala</option>
+            <option value="Wakiso">Wakiso</option>
+            <option value="Jinja">Jinja</option>
+            <option value="Gulu">Gulu</option>
+            <option value="Mbarara">Mbarara</option>
+            <option value="Mbale">Mbale</option>
+            <option value="Entebbe">Entebbe</option>
+            <option value="Masaka">Masaka</option>
+            <option value="Lira">Lira</option>
+            <option value="Arua">Arua</option>
+            <option value="Fort Portal">Fort Portal</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="form-error" id="locationError">Location is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-road"></i> Street Name/Area</label>
+          <input type="text" class="form-control" id="streetName" placeholder="e.g., Acacia Avenue, Plot 123" required>
+          <div class="form-error" id="streetNameError">Street name is required</div>
+        </div>
+        
+        <div class="terms-checkbox">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a></label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+      
+      <p style="text-align: center; margin-top: 2rem;">
+        Already have an account? <a href="login.html" style="color: var(--primary); font-weight: 600;">Sign In</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>NOVE CONNECT</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+        <p><i class="fas fa-phone"></i> +256 700 123456</p>
+        <p><i class="fas fa-envelope"></i> info@noveconnect.ug</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NOVE CONNECT. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { authAPI } from './js/api.js';
+    
+    let selectedRole = '';
+    
+    window.selectRole = function(role) {
+      selectedRole = role;
+      document.getElementById('userRole').value = role;
+      document.getElementById('seekerRole').classList.remove('selected');
+      document.getElementById('employerRole').classList.remove('selected');
+      document.getElementById(role === 'seeker' ? 'seekerRole' : 'employerRole').classList.add('selected');
+    };
+    
+    // Password strength indicator
+    document.getElementById('password').addEventListener('input', function(e) {
+      const password = e.target.value;
+      const strengthBar = document.getElementById('passwordStrength');
+      strengthBar.className = 'password-strength-bar';
+      
+      if (password.length < 6) {
+        strengthBar.classList.add('strength-weak');
+      } else if (password.length < 10) {
+        strengthBar.classList.add('strength-medium');
+      } else {
+        strengthBar.classList.add('strength-strong');
+      }
+    });
+    
+    // Handle registration
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Clear previous errors
+      document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+      
+      // Validate role
+      if (!selectedRole) {
+        alert('Please select whether you are a Job Seeker or Employer');
+        return;
+      }
+      
+      // Get form values
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const directContact = document.getElementById('directContact').value.trim();
+      const location = document.getElementById('location').value;
+      const streetName = document.getElementById('streetName').value.trim();
+      const terms = document.getElementById('terms').checked;
+      
+      // Validate all fields
+      let isValid = true;
+      
+      if (!fullName) {
+        document.getElementById('fullNameError').classList.add('show');
+        isValid = false;
+      }
+      if (!email || !email.includes('@')) {
+        document.getElementById('emailError').classList.add('show');
+        isValid = false;
+      }
+      if (password.length < 6) {
+        document.getElementById('passwordError').classList.add('show');
+        isValid = false;
+      }
+      if (!whatsapp) {
+        document.getElementById('whatsappError').classList.add('show');
+        isValid = false;
+      }
+      if (!directContact) {
+        document.getElementById('directContactError').classList.add('show');
+        isValid = false;
+      }
+      if (!location) {
+        document.getElementById('locationError').classList.add('show');
+        isValid = false;
+      }
+      if (!streetName) {
+        document.getElementById('streetNameError').classList.add('show');
+        isValid = false;
+      }
+      if (!terms) {
+        alert('You must agree to the Terms of Service');
+        isValid = false;
+      }
+      
+      if (!isValid) return;
+      
+      try {
+        // Show loading state
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+        submitBtn.disabled = true;
+        
+        // Register user
+        const response = await authAPI.register({
+          role: selectedRole,
+          fullName,
+          email,
+          password,
+          whatsapp,
+          directContact,
+          location,
+          streetName
+        });
+        
+        // Show success message
+        showAlert('Registration successful! Redirecting...', 'success');
+        
+        // Redirect based on role
+        setTimeout(() => {
+          if (selectedRole === 'employer') {
+            window.location.href = 'post-job.html';
+          } else {
+            window.location.href = 'jobs.html';
+          }
+        }, 1500);
+        
+      } catch (error) {
+        // Reset button
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+        submitBtn.disabled = false;
+        
+        // Show error
+        showAlert(error.message || 'Registration failed. Please try again.', 'error');
+      }
+    });
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

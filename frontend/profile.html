@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - NOVE CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .profile-header {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: white;
+      font-size: 3rem;
+    }
+    
+    .profile-role {
+      display: inline-block;
+      padding: 0.5rem 2rem;
+      background: var(--success);
+      color: white;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    
+    .profile-info {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    
+    .info-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gray-100);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+    
+    .info-content {
+      flex: 1;
+    }
+    
+    .info-label {
+      color: var(--gray-500);
+      font-size: 0.875rem;
+    }
+    
+    .info-value {
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+    
+    .error-container {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: white;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    
+    .error-container i {
+      font-size: 4rem;
+      color: var(--danger);
+      margin-bottom: 1rem;
+    }
+    
+    .my-jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .my-job-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid var(--gray-200);
+      position: relative;
+      transition: transform 0.3s;
+    }
+    
+    .my-job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    
+    .job-status {
+      display: inline-block;
+      padding: 0.25rem 1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    
+    .status-active {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .status-closed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <i class="fas fa-briefcase"></i>
+      <span>NOVE CONNECT</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="post-job.html" id="postJobLink">Post Job</a>
+      <a href="profile.html" class="active" id="profileLink">Profile</a>
+      <a href="help.html">Help</a>
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="register.html" id="registerLink">Register</a>
+      <button class="btn-logout" id="logoutBtn" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div id="profileContainer">
+      <div class="spinner"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>NOVE CONNECT</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+        <p><i class="fas fa-phone"></i> +256 700 123456</p>
+        <p><i class="fas fa-envelope"></i> info@noveconnect.ug</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NOVE CONNECT. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { userAPI, jobsAPI, authAPI, isAuthenticated, getUserRole } from './js/api.js';
+    
+    // Check if user is logged in
+    if (!isAuthenticated()) {
+      window.location.href = 'login.html';
+    }
+
+    const userRole = getUserRole();
+    console.log('User role:', userRole);
+
+    // Load profile data
+    async function loadProfile() {
+      const container = document.getElementById('profileContainer');
+      
+      try {
+        console.log('Loading profile...');
+        
+        // Get user profile
+        const profileResponse = await userAPI.getProfile();
+        console.log('Profile response:', profileResponse);
+        
+        if (!profileResponse || !profileResponse.user) {
+          throw new Error('No profile data received');
+        }
+        
+        const user = profileResponse.user;
+        
+        // Get user's jobs if employer
+        let myJobs = [];
+        if (userRole === 'employer') {
+          try {
+            const jobsResponse = await jobsAPI.getMyJobs();
+            console.log('Jobs response:', jobsResponse);
+            myJobs = jobsResponse.jobs || [];
+          } catch (jobError) {
+            console.error('Error loading jobs:', jobError);
+          }
+        }
+        
+        displayProfile(user, myJobs);
+        
+      } catch (error) {
+        console.error('Profile loading error:', error);
+        container.innerHTML = `
+          <div class="error-container">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h2>Error Loading Profile</h2>
+            <p>${error.message || 'Failed to load profile. Please try again.'}</p>
+            <button class="btn btn-primary" onclick="location.reload()" style="margin-top: 1rem;">
+              <i class="fas fa-redo"></i> Retry
+            </button>
+          </div>
+        `;
+      }
+    }
+    
+    // Display profile
+    function displayProfile(user, myJobs = []) {
+      const container = document.getElementById('profileContainer');
+      const roleIcon = user.role === 'employer' ? 'fa-building' : 'fa-user-graduate';
+      const roleText = user.role === 'employer' ? 'Employer' : 'Job Seeker';
+      
+      // Format date
+      const joinDate = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A';
+      
+      let contentHtml = `
+        <div class="profile-header fade-in">
+          <div class="profile-avatar">
+            <i class="fas ${roleIcon}"></i>
+          </div>
+          <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">${user.fullName || 'N/A'}</h1>
+          <span class="profile-role">${roleText}</span>
+          <p style="color: var(--gray-600); margin-top: 1rem;">
+            <i class="fas fa-map-marker-alt"></i> ${user.location || 'N/A'} · ${user.streetName || 'N/A'}
+          </p>
+          <p style="color: var(--gray-500); margin-top: 0.5rem;">
+            <i class="fas fa-calendar"></i> Member since ${joinDate}
+          </p>
+        </div>
+        
+        <div class="profile-info fade-in">
+          <h2 style="margin-bottom: 1.5rem;">Personal Information</h2>
+          
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-envelope"></i></div>
+            <div class="info-content">
+              <div class="info-label">Email Address</div>
+              <div class="info-value">${user.email || 'N/A'}</div>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="info-content">
+              <div class="info-label">WhatsApp Number</div>
+              <div class="info-value">${user.whatsapp || 'N/A'}</div>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-phone"></i></div>
+            <div class="info-content">
+              <div class="info-label">Direct Contact</div>
+              <div class="info-value">${user.directContact || 'N/A'}</div>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-content">
+              <div class="info-label">Location</div>
+              <div class="info-value">${user.location || 'N/A'}</div>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon"><i class="fas fa-road"></i></div>
+            <div class="info-content">
+              <div class="info-label">Street Name</div>
+              <div class="info-value">${user.streetName || 'N/A'}</div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // Add jobs section for employers
+      if (user.role === 'employer' && myJobs.length > 0) {
+        contentHtml += `
+          <div class="profile-info fade-in" style="margin-top: 2rem;">
+            <h2 style="margin-bottom: 1.5rem;">My Job Postings (${myJobs.length})</h2>
+            <div class="my-jobs-grid">
+              ${myJobs.map(job => `
+                <div class="my-job-card">
+                  <span class="job-status status-${job.status}">${job.status || 'active'}</span>
+                  <h3 style="margin: 0.5rem 0;">${job.title}</h3>
+                  <p style="color: var(--gray-600);">${job.location}</p>
+                  <p style="color: var(--primary); font-weight: 600;">${job.payRange}</p>
+                  <p style="margin-top: 0.5rem; font-size: 0.875rem; color: var(--gray-500);">
+                    <i class="fas fa-calendar-alt"></i> Posted: ${new Date(job.createdAt).toLocaleDateString()}
+                  </p>
+                  <p style="font-size: 0.875rem; color: var(--gray-500);">
+                    <i class="fas fa-eye"></i> ${job.views || 0} views · 
+                    <i class="fas fa-users"></i> ${job.applications || 0} applications
+                  </p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (user.role === 'employer') {
+        contentHtml += `
+          <div class="profile-info fade-in" style="margin-top: 2rem; text-align: center; padding: 3rem;">
+            <i class="fas fa-briefcase" style="font-size: 3rem; color: var(--gray-400); margin-bottom: 1rem;"></i>
+            <h3>No Jobs Posted Yet</h3>
+            <p style="color: var(--gray-600); margin: 1rem 0;">Start posting jobs to attract candidates.</p>
+            <a href="post-job.html" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Post Your First Job
+            </a>
+          </div>
+        `;
+      }
+      
+      container.innerHTML = contentHtml;
+    }
+    
+    // Initial load
+    loadProfile();
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

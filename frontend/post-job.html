@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Job - NOVE CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .preview-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-top: 2rem;
+      border: 2px dashed var(--primary);
+      display: none;
+    }
+    
+    .preview-card.show {
+      display: block;
+    }
+    
+    .char-counter {
+      text-align: right;
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      margin-top: 0.25rem;
+    }
+    
+    .success-message {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 2rem;
+      border-radius: var(--radius);
+      text-align: center;
+      margin: 2rem 0;
+    }
+    
+    .success-message i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    
+    .job-preview {
+      background: var(--gray-50);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin: 1rem 0;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <i class="fas fa-briefcase"></i>
+      <span>NOVE CONNECT</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="post-job.html" class="active" id="postJobLink">Post Job</a>
+      <a href="profile.html" id="profileLink">Profile</a>
+      <a href="help.html">Help</a>
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="register.html" id="registerLink">Register</a>
+      <button class="btn-logout" id="logoutBtn" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="form-container fade-in">
+      <h1 class="form-title">Post a New Job</h1>
+      <p style="text-align: center; color: var(--gray-600); margin-bottom: 2rem;">
+        Reach thousands of qualified candidates across Uganda
+      </p>
+      
+      <!-- Employer Info Alert -->
+      <div class="alert alert-info" id="employerInfo" style="display: none;">
+        <i class="fas fa-building"></i>
+        <span>Posting as: <strong id="employerName"></strong></span>
+      </div>
+      
+      <!-- Post Job Form -->
+      <form id="postJobForm">
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-briefcase"></i> Job Title *</label>
+          <input type="text" class="form-control" id="title" placeholder="e.g., Software Developer, Sales Manager, Accountant" required>
+          <div class="form-error" id="titleError">Job title is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-align-left"></i> Job Description *</label>
+          <textarea class="form-control" id="description" rows="6" placeholder="Describe the role, responsibilities, requirements, and benefits..." required maxlength="2000"></textarea>
+          <div class="char-counter" id="descCounter">0/2000 characters</div>
+          <div class="form-error" id="descriptionError">Job description is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-tags"></i> Job Type *</label>
+          <select class="form-control" id="jobType" required>
+            <option value="">Select job type</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+          <div class="form-error" id="typeError">Job type is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-money-bill-wave"></i> Pay Range *</label>
+          <input type="text" class="form-control" id="payRange" placeholder="e.g., 1,500,000 - 2,500,000 UGX/month" required>
+          <small style="color: var(--gray-500);">Specify salary range in UGX</small>
+          <div class="form-error" id="payRangeError">Pay range is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-map-marker-alt"></i> Location *</label>
+          <select class="form-control" id="location" required>
+            <option value="">Select location</option>
+            <option value="Kampala">Kampala</option>
+            <option value="Wakiso">Wakiso</option>
+            <option value="Jinja">Jinja</option>
+            <option value="Gulu">Gulu</option>
+            <option value="Mbarara">Mbarara</option>
+            <option value="Mbale">Mbale</option>
+            <option value="Entebbe">Entebbe</option>
+            <option value="Masaka">Masaka</option>
+            <option value="Lira">Lira</option>
+            <option value="Arua">Arua</option>
+            <option value="Fort Portal">Fort Portal</option>
+            <option value="Remote">Remote (Work from home)</option>
+            <option value="Other">Other</option>
+          </select>
+          <div class="form-error" id="locationError">Location is required</div>
+        </div>
+        
+        <div class="form-group" id="otherLocationGroup" style="display: none;">
+          <label class="form-label">Specify Location *</label>
+          <input type="text" class="form-control" id="otherLocation" placeholder="Enter city/district">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fab fa-whatsapp"></i> WhatsApp Number *</label>
+          <input type="tel" class="form-control" id="contactWhatsapp" placeholder="+256 700 000000" required>
+          <small style="color: var(--gray-500);">Include country code (e.g., +256)</small>
+          <div class="form-error" id="whatsappError">WhatsApp number is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-envelope"></i> Contact Email *</label>
+          <input type="email" class="form-control" id="contactEmail" placeholder="hr@company.com" required>
+          <div class="form-error" id="emailError">Contact email is required</div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-phone"></i> Alternative Phone (Optional)</label>
+          <input type="tel" class="form-control" id="contactPhone" placeholder="+256 700 000000">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label"><i class="fas fa-clock"></i> Application Deadline (Optional)</label>
+          <input type="date" class="form-control" id="deadline">
+        </div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+          <button type="button" class="btn btn-outline" style="flex: 1;" onclick="showPreview()">
+            <i class="fas fa-eye"></i> Preview
+          </button>
+          <button type="submit" class="btn btn-primary" style="flex: 2;">
+            <i class="fas fa-cloud-upload-alt"></i> Post Job Now
+          </button>
+        </div>
+      </form>
+      
+      <!-- Preview Section -->
+      <div class="preview-card" id="previewCard">
+        <h3 style="margin-bottom: 1rem;">Job Preview</h3>
+        <div id="previewContent" class="job-preview"></div>
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+          <button class="btn btn-outline" style="flex: 1;" onclick="hidePreview()">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+          <button class="btn btn-primary" style="flex: 1;" onclick="submitForm()">
+            <i class="fas fa-check"></i> Confirm Post
+          </button>
+        </div>
+      </div>
+      
+      <!-- Success Message (hidden by default) -->
+      <div id="successMessage" style="display: none;">
+        <div class="success-message">
+          <i class="fas fa-check-circle"></i>
+          <h2>Job Posted Successfully!</h2>
+          <p>Your job has been posted and is now visible to job seekers.</p>
+          <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+            <a href="jobs.html" class="btn btn-primary">
+              <i class="fas fa-search"></i> View All Jobs
+            </a>
+            <button class="btn btn-outline" onclick="postAnotherJob()">
+              <i class="fas fa-plus"></i> Post Another Job
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>NOVE CONNECT</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+        <p><i class="fas fa-phone"></i> +256 700 123456</p>
+        <p><i class="fas fa-envelope"></i> info@noveconnect.ug</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NOVE CONNECT. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { jobsAPI, userAPI, isAuthenticated, getUserRole } from './js/api.js';
+    
+    // Check if user is logged in and is employer
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!isAuthenticated()) {
+        alert('Please login to post a job');
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      const role = getUserRole();
+      if (role !== 'employer') {
+        alert('Only employers can post jobs. Redirecting to jobs page.');
+        window.location.href = 'jobs.html';
+        return;
+      }
+      
+      // Load employer info
+      loadEmployerInfo();
+    });
+    
+    // Load employer info
+    async function loadEmployerInfo() {
+      try {
+        const response = await userAPI.getProfile();
+        if (response && response.user) {
+          document.getElementById('employerName').textContent = response.user.fullName;
+          document.getElementById('employerInfo').style.display = 'flex';
+        }
+      } catch (error) {
+        console.error('Failed to load employer info:', error);
+      }
+    }
+    
+    // Character counter for description
+    const description = document.getElementById('description');
+    const counter = document.getElementById('descCounter');
+    
+    description.addEventListener('input', () => {
+      const length = description.value.length;
+      counter.textContent = `${length}/2000 characters`;
+    });
+    
+    // Handle location select
+    document.getElementById('location').addEventListener('change', function() {
+      const otherGroup = document.getElementById('otherLocationGroup');
+      if (this.value === 'Other') {
+        otherGroup.style.display = 'block';
+        document.getElementById('otherLocation').required = true;
+      } else {
+        otherGroup.style.display = 'none';
+        document.getElementById('otherLocation').required = false;
+      }
+    });
+    
+    // Show preview
+    window.showPreview = function() {
+      if (validateForm()) {
+        const preview = document.getElementById('previewCard');
+        const previewContent = document.getElementById('previewContent');
+        
+        const title = document.getElementById('title').value;
+        const description = document.getElementById('description').value;
+        const jobType = document.getElementById('jobType').value;
+        const payRange = document.getElementById('payRange').value;
+        let location = document.getElementById('location').value;
+        
+        if (location === 'Other') {
+          location = document.getElementById('otherLocation').value;
+        }
+        
+        const contactWhatsapp = document.getElementById('contactWhatsapp').value;
+        const contactEmail = document.getElementById('contactEmail').value;
+        
+        previewContent.innerHTML = `
+          <h2 style="margin-bottom: 0.5rem;">${title}</h2>
+          <span style="background: var(--primary); color: white; padding: 0.25rem 1rem; border-radius: 999px; font-size: 0.875rem; display: inline-block; margin-bottom: 1rem;">${jobType}</span>
+          <p><strong>💰 Pay Range:</strong> ${payRange}</p>
+          <p><strong>📍 Location:</strong> ${location}</p>
+          <p><strong>📝 Description:</strong><br>${description.substring(0, 200)}${description.length > 200 ? '...' : ''}</p>
+          <p><strong>📞 Contact:</strong> WhatsApp: ${contactWhatsapp} | Email: ${contactEmail}</p>
+        `;
+        
+        preview.classList.add('show');
+        document.getElementById('postJobForm').style.display = 'none';
+      }
+    };
+    
+    // Hide preview
+    window.hidePreview = function() {
+      document.getElementById('previewCard').classList.remove('show');
+      document.getElementById('postJobForm').style.display = 'block';
+    };
+    
+    // Validate form
+    function validateForm() {
+      let isValid = true;
+      document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+      
+      const title = document.getElementById('title').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const jobType = document.getElementById('jobType').value;
+      const payRange = document.getElementById('payRange').value.trim();
+      let location = document.getElementById('location').value;
+      const contactWhatsapp = document.getElementById('contactWhatsapp').value.trim();
+      const contactEmail = document.getElementById('contactEmail').value.trim();
+      
+      if (!title) {
+        document.getElementById('titleError').classList.add('show');
+        isValid = false;
+      }
+      if (!description) {
+        document.getElementById('descriptionError').classList.add('show');
+        isValid = false;
+      }
+      if (!jobType) {
+        document.getElementById('typeError').classList.add('show');
+        isValid = false;
+      }
+      if (!payRange) {
+        document.getElementById('payRangeError').classList.add('show');
+        isValid = false;
+      }
+      if (!location) {
+        document.getElementById('locationError').classList.add('show');
+        isValid = false;
+      }
+      if (location === 'Other') {
+        const otherLocation = document.getElementById('otherLocation').value.trim();
+        if (!otherLocation) {
+          alert('Please specify the location');
+          isValid = false;
+        }
+      }
+      if (!contactWhatsapp) {
+        document.getElementById('whatsappError').classList.add('show');
+        isValid = false;
+      }
+      if (!contactEmail || !contactEmail.includes('@')) {
+        document.getElementById('emailError').classList.add('show');
+        isValid = false;
+      }
+      
+      return isValid;
+    }
+    
+    // Submit form
+    window.submitForm = async function() {
+      if (!validateForm()) return;
+      
+      const submitBtn = document.querySelector('#postJobForm button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+      submitBtn.disabled = true;
+      
+      try {
+        // Get form values
+        let location = document.getElementById('location').value;
+        if (location === 'Other') {
+          location = document.getElementById('otherLocation').value.trim();
+        }
+        
+        const jobData = {
+          title: document.getElementById('title').value.trim(),
+          description: document.getElementById('description').value.trim(),
+          type: document.getElementById('jobType').value,
+          payRange: document.getElementById('payRange').value.trim(),
+          location: location,
+          contactWhatsapp: document.getElementById('contactWhatsapp').value.trim(),
+          contactEmail: document.getElementById('contactEmail').value.trim(),
+          contactPhone: document.getElementById('contactPhone').value.trim() || null,
+          deadline: document.getElementById('deadline').value || null
+        };
+        
+        console.log('Submitting job data:', jobData);
+        
+        // Post the job
+        const response = await jobsAPI.postJob(jobData);
+        console.log('Job posted response:', response);
+        
+        // Hide preview and form
+        document.getElementById('previewCard').classList.remove('show');
+        document.getElementById('postJobForm').style.display = 'none';
+        
+        // Show success message
+        document.getElementById('successMessage').style.display = 'block';
+        
+      } catch (error) {
+        console.error('Error posting job:', error);
+        alert('Failed to post job: ' + error.message);
+        
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Show form again
+        document.getElementById('previewCard').classList.remove('show');
+        document.getElementById('postJobForm').style.display = 'block';
+      }
+    };
+    
+    // Post another job
+    window.postAnotherJob = function() {
+      // Reset form
+      document.getElementById('postJobForm').reset();
+      document.getElementById('successMessage').style.display = 'none';
+      document.getElementById('postJobForm').style.display = 'block';
+      document.getElementById('descCounter').textContent = '0/2000 characters';
+    };
+    
+    // Handle form submission
+    document.getElementById('postJobForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      showPreview();
+    });
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

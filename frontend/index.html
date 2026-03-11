@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVE CONNECT - Uganda's Premier Job Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      color: white;
+      padding: 4rem 2rem;
+      border-radius: var(--radius-xl);
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-repeat: no-repeat;
+      background-position: bottom;
+      opacity: 0.2;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      animation: fadeIn 1s ease-out;
+    }
+    
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+      animation: fadeIn 1s ease-out 0.2s both;
+    }
+    
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+    
+    .stat-item {
+      background: white;
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .how-it-works {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .step {
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .step-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+    }
+    
+    .testimonials {
+      background: white;
+      padding: 3rem;
+      border-radius: var(--radius-lg);
+      margin: 3rem 0;
+    }
+    
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .testimonial-card {
+      padding: 1.5rem;
+      background: var(--gray-50);
+      border-radius: var(--radius);
+      position: relative;
+    }
+    
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 4rem;
+      color: var(--primary);
+      opacity: 0.2;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <i class="fas fa-briefcase"></i>
+      <span>NOVE CONNECT</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="post-job.html" id="postJobLink">Post Job</a>
+      <a href="profile.html" id="profileLink">Profile</a>
+      <a href="help.html">Help</a>
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="register.html" id="registerLink">Register</a>
+      <button class="btn-logout" id="logoutBtn" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Find Your Dream Job in Uganda 🇺🇬</h1>
+        <p>Connect with top employers across Kampala, Entebbe, Jinja, and beyond. NOVE CONNECT makes job hunting simple, fast, and free.</p>
+        <div>
+          <a href="register.html" class="btn btn-primary" style="margin-right: 1rem;">
+            <i class="fas fa-user-plus"></i> Get Started
+          </a>
+          <a href="jobs.html" class="btn btn-outline" style="background: white; color: var(--primary);">
+            <i class="fas fa-search"></i> Browse Jobs
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+      <div class="stat-item fade-in">
+        <div class="stat-number" id="jobCount">500+</div>
+        <div>Active Jobs</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number" id="seekerCount">1000+</div>
+        <div>Happy Job Seekers</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number" id="employerCount">200+</div>
+        <div>Trusted Employers</div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <h2 style="text-align: center; font-size: 2.5rem; margin: 3rem 0;">How It Works</h2>
+    <div class="how-it-works">
+      <div class="step fade-in">
+        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+        <h3>1. Create Account</h3>
+        <p>Sign up as a job seeker or employer in just 2 minutes. Choose your role and provide your details.</p>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon"><i class="fas fa-search"></i></div>
+        <h3>2. Find or Post Jobs</h3>
+        <p>Browse hundreds of opportunities or list your open positions to reach qualified candidates.</p>
+      </div>
+      <div class="step fade-in">
+        <div class="step-icon"><i class="fab fa-whatsapp"></i></div>
+        <h3>3. Connect Instantly</h3>
+        <p>Apply via WhatsApp or email directly to employers. No waiting, no intermediaries.</p>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section style="margin: 4rem 0;">
+      <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">Why Choose NOVE CONNECT?</h2>
+      <div class="jobs-grid">
+        <div class="job-card">
+          <i class="fas fa-bolt" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+          <h3>Fast Application</h3>
+          <p>Apply directly via WhatsApp - no lengthy forms or waiting periods. Connect with employers in seconds.</p>
+        </div>
+        <div class="job-card">
+          <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+          <h3>Verified Employers</h3>
+          <p>All employers are verified to ensure safe and genuine opportunities. Your security is our priority.</p>
+        </div>
+        <div class="job-card">
+          <i class="fas fa-mobile-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+          <h3>Mobile Friendly</h3>
+          <p>Works perfectly on all devices - apply from anywhere, whether you're using a phone, tablet, or computer.</p>
+        </div>
+        <div class="job-card">
+          <i class="fas fa-flag-uganda" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+          <h3>Local Focus</h3>
+          <p>Specifically designed for the Ugandan job market. Find opportunities near you, in your community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">Success Stories</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p>"I found my dream job as a software developer in Kampala within a week of joining NOVE CONNECT. The WhatsApp application feature made it so easy!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">JM</div>
+            <div>
+              <strong>James Mukasa</strong>
+              <p style="color: var(--gray-500);">Software Developer</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>"As an employer, I've hired three amazing team members through this platform. The candidates are qualified and the process is straightforward."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PN</div>
+            <div>
+              <strong>Patricia Nambi</strong>
+              <p style="color: var(--gray-500);">HR Manager</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p>"I was skeptical at first, but within days I had multiple interviews. Now I'm working at a great company in Jinja. Thank you NOVE CONNECT!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RO</div>
+            <div>
+              <strong>Richard Okello</strong>
+              <p style="color: var(--gray-500);">Sales Executive</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>NOVE CONNECT</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+        <p><i class="fas fa-phone"></i> +256 700 123456</p>
+        <p><i class="fas fa-envelope"></i> info@noveconnect.ug</p>
+        <p><i class="fas fa-clock"></i> Mon-Fri: 8am - 6pm</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <p><a href="about.html" style="color: var(--gray-400); text-decoration: none;">About Us</a></p>
+        <p><a href="contact.html" style="color: var(--gray-400); text-decoration: none;">Contact</a></p>
+        <p><a href="privacy.html" style="color: var(--gray-400); text-decoration: none;">Privacy Policy</a></p>
+        <p><a href="terms.html" style="color: var(--gray-400); text-decoration: none;">Terms of Service</a></p>
+        <p><a href="faq.html" style="color: var(--gray-400); text-decoration: none;">FAQ</a></p>
+      </div>
+      <div class="footer-section">
+        <h3>Follow Us</h3>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NOVE CONNECT. All rights reserved. Connecting Ugandan talent with opportunity.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { jobsAPI } from './js/api.js';
+    import './js/auth.js';
+
+    // Load stats
+    async function loadStats() {
+      try {
+        const { jobs } = await jobsAPI.getAllJobs();
+        document.getElementById('jobCount').textContent = jobs.length + '+';
+      } catch (error) {
+        console.error('Failed to load stats:', error);
+      }
+    }
+
+    loadStats();
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

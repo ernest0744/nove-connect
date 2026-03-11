@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found - NOVE CONNECT</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .error-page {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .error-content {
+      max-width: 800px;
+    }
+    
+    .error-illustration {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+    
+    .error-illustration img {
+      max-width: 400px;
+      width: 100%;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .error-code {
+      font-size: 12rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2563eb, #1e40af, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin: 2rem 0;
+      text-shadow: 10px 10px 20px rgba(0,0,0,0.1);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .error-title {
+      font-size: 3rem;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+    }
+    
+    .error-message {
+      color: var(--gray-600);
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+    
+    .error-actions {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 3rem 0;
+    }
+    
+    .error-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s;
+      cursor: pointer;
+      flex: 1;
+      min-width: 200px;
+    }
+    
+    .error-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .error-card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    .error-card h3 {
+      margin-bottom: 0.5rem;
+    }
+    
+    .error-card p {
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+    
+    .search-box {
+      max-width: 500px;
+      margin: 3rem auto 0;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 1.2rem 1.5rem;
+      border: 2px solid var(--gray-200);
+      border-radius: 50px;
+      font-size: 1.1rem;
+      transition: all 0.3s;
+    }
+    
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    .search-box button {
+      position: absolute;
+      right: 5px;
+      top: 5px;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .search-box button:hover {
+      background: var(--primary-dark);
+    }
+    
+    .fun-fact {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: white;
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-top: 2rem;
+      animation: slideIn 0.5s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .ufo {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .ufo-beam {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 0;
+      background: linear-gradient(180deg, #fbbf24, transparent);
+      animation: beam 2s infinite;
+    }
+    
+    @keyframes beam {
+      0%, 100% { height: 0; opacity: 0; }
+      50% { height: 100px; opacity: 0.5; }
+    }
+    
+    .stats-banner {
+      background: white;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 3rem;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    
+    .stat-label {
+      color: var(--gray-600);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <i class="fas fa-briefcase"></i>
+      <span>NOVE CONNECT</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="jobs.html">Jobs</a>
+      <a href="post-job.html" id="postJobLink">Post Job</a>
+      <a href="profile.html" id="profileLink">Profile</a>
+      <a href="help.html">Help</a>
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="register.html" id="registerLink">Register</a>
+      <button class="btn-logout" id="logoutBtn" style="display: none;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="error-page">
+      <div class="error-content">
+        <!-- Animated Illustration -->
+        <div class="error-illustration">
+          <div style="position: relative; display: inline-block;">
+            <i class="fas fa-map-signs" style="font-size: 8rem; color: var(--primary); opacity: 0.5;"></i>
+            <div class="ufo-beam"></div>
+          </div>
+        </div>
+        
+        <!-- Error Code -->
+        <div class="error-code">404</div>
+        
+        <!-- Error Title -->
+        <h1 class="error-title">Lost in Connection?</h1>
+        
+        <!-- Error Message with Fun Facts -->
+        <div class="error-message">
+          <p>The page you're looking for has either been moved, deleted, or never existed.</p>
+          <p style="font-size: 1rem; margin-top: 1rem; color: var(--gray-400);">
+            <i class="fas fa-lightbulb" style="color: #fbbf24;"></i> 
+            Fun Fact: The average person spends about 3 years of their life looking for lost things. Don't waste that time here!
+          </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="error-actions">
+          <a href="index.html" class="error-card">
+            <i class="fas fa-home"></i>
+            <h3>Go Home</h3>
+            <p>Return to the homepage</p>
+          </a>
+          
+          <a href="jobs.html" class="error-card">
+            <i class="fas fa-briefcase"></i>
+            <h3>Browse Jobs</h3>
+            <p>Find your next opportunity</p>
+          </a>
+          
+          <a href="javascript:history.back()" class="error-card">
+            <i class="fas fa-arrow-left"></i>
+            <h3>Go Back</h3>
+            <p>Return to previous page</p>
+          </a>
+          
+          <a href="help.html" class="error-card">
+            <i class="fas fa-question-circle"></i>
+            <h3>Get Help</h3>
+            <p>Visit our help center</p>
+          </a>
+        </div>
+        
+        <!-- Search Box -->
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search for jobs, companies, or help...">
+          <button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        
+        <!-- Stats Banner -->
+        <div class="stats-banner">
+          <div class="stat-item">
+            <div class="stat-value">500+</div>
+            <div class="stat-label">Active Jobs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">1000+</div>
+            <div class="stat-label">Job Seekers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">200+</div>
+            <div class="stat-label">Employers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Support</div>
+          </div>
+        </div>
+        
+        <!-- Popular Links -->
+        <div style="margin-top: 3rem;">
+          <h3 style="margin-bottom: 1rem;">Popular Destinations</h3>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="jobs.html?location=Kampala" class="btn btn-outline">
+              <i class="fas fa-map-marker-alt"></i> Jobs in Kampala
+            </a>
+            <a href="jobs.html?location=Jinja" class="btn btn-outline">
+              <i class="fas fa-map-marker-alt"></i> Jobs in Jinja
+            </a>
+            <a href="jobs.html?type=remote" class="btn btn-outline">
+              <i class="fas fa-laptop"></i> Remote Jobs
+            </a>
+            <a href="register.html" class="btn btn-outline">
+              <i class="fas fa-user-plus"></i> Create Account
+            </a>
+            <a href="post-job.html" class="btn btn-outline">
+              <i class="fas fa-cloud-upload-alt"></i> Post a Job
+            </a>
+          </div>
+        </div>
+        
+        <!-- Random Joke -->
+        <div class="fun-fact" id="jokeContainer">
+          <i class="fas fa-smile"></i>
+          <span id="randomJoke">Loading a joke to brighten your day...</span>
+        </div>
+        
+        <!-- Report Link -->
+        <p style="margin-top: 3rem; color: var(--gray-500);">
+          Think this is a mistake? 
+          <a href="help.html?subject=broken-link" style="color: var(--primary); font-weight: 600;">
+            <i class="fas fa-exclamation-triangle"></i> Report this issue
+          </a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>NOVE CONNECT</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+        <p><i class="fas fa-phone"></i> +256 700 123456</p>
+        <p><i class="fas fa-envelope"></i> info@noveconnect.ug</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 NOVE CONNECT. All rights reserved. Connecting Ugandan talent with opportunity.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { auth, onAuthStateChanged, logoutUser } from './js/api.js';
+    
+    // Array of funny 404 messages
+    const jokes = [
+      "This page is playing hide and seek... and winning!",
+      "404: Page not found. Our developers are blaming the interns.",
+      "You've found the digital equivalent of a Ugandan 'missing' matooke.",
+      "This page has gone to meet its ancestors. RIP little page.",
+      "Even our best tracking skills couldn't find this page.",
+      "This link is as lost as a tourist in Kampala without Google Maps.",
+      "404: The page you're looking for is on a coffee break.",
+      "We searched high and low, but this page is hiding better than a cat during bath time.",
+      "This page has been abducted by aliens. We're negotiating its return.",
+      "The page you're looking for has decided to become a free agent.",
+      "404: Page not found. It's probably at the market buying rolex.",
+      "This link has gone to Mbarara and forgot to come back.",
+      "We've sent a search party. They haven't returned either.",
+      "This page is on a Ugandan 'safari' - it might come back, it might not.",
+      "404: The page you're seeking is seeking itself."
+    ];
+    
+    // Display random joke
+    function displayRandomJoke() {
+      const randomIndex = Math.floor(Math.random() * jokes.length);
+      document.getElementById('randomJoke').textContent = jokes[randomIndex];
+    }
+    
+    displayRandomJoke();
+    
+    // Change joke every 10 seconds
+    setInterval(displayRandomJoke, 10000);
+    
+    // Search function
+    window.performSearch = function() {
+      const searchTerm = document.getElementById('searchInput').value.trim();
+      if (searchTerm) {
+        window.location.href = `jobs.html?search=${encodeURIComponent(searchTerm)}`;
+      }
+    };
+    
+    // Handle enter key
+    document.getElementById('searchInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+    
+    // Track 404 error (for analytics)
+    function track404() {
+      console.log('404 Error:', {
+        page: window.location.href,
+        referrer: document.referrer,
+        timestamp: new Date().toISOString()
+      });
+      
+      // You could send this to your analytics
+    }
+    
+    track404();
+    
+    // Handle logout
+    document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+      await logoutUser();
+    });
+    
+    // Update auth UI
+    onAuthStateChanged(auth, (user) => {
+      const logoutBtn = document.getElementById('logoutBtn');
+      const loginLink = document.getElementById('loginLink');
+      const registerLink = document.getElementById('registerLink');
+      const profileLink = document.getElementById('profileLink');
+      const postJobLink = document.getElementById('postJobLink');
+      
+      if (user) {
+        logoutBtn.style.display = 'inline-flex';
+        loginLink.style.display = 'none';
+        registerLink.style.display = 'none';
+        profileLink.style.display = 'inline-block';
+        // Post job link visibility based on role would need to be implemented
+        postJobLink.style.display = 'inline-block';
+      } else {
+        logoutBtn.style.display = 'none';
+        loginLink.style.display = 'inline-block';
+        registerLink.style.display = 'inline-block';
+        profileLink.style.display = 'none';
+        postJobLink.style.display = 'none';
+      }
+    });
+    
+    // Easter egg - Konami code
+    let konami = [];
+    const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+    
+    document.addEventListener('keydown', (e) => {
+      konami.push(e.keyCode);
+      if (konami.length > konamiCode.length) {
+        konami.shift();
+      }
+      
+      if (konami.join(',') === konamiCode.join(',')) {
+        document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        document.body.style.color = 'white';
+        showAlert('🎮 Cheat code activated! You found the secret!', 'success');
+        
+        // Rain effect
+        createRain();
+      }
+    });
+    
+    // Create rain effect
+    function createRain() {
+      for (let i = 0; i < 50; i++) {
+        const drop = document.createElement('div');
+        drop.innerHTML = '💼';
+        drop.style.position = 'fixed';
+        drop.style.left = Math.random() * 100 + '%';
+        drop.style.top = '-50px';
+        drop.style.fontSize = '30px';
+        drop.style.animation = `rain ${Math.random() * 3 + 2}s linear`;
+        drop.style.zIndex = '9999';
+        drop.style.pointerEvents = 'none';
+        document.body.appendChild(drop);
+        
+        setTimeout(() => {
+          drop.remove();
+        }, 5000);
+      }
+    }
+    
+    // Add rain animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes rain {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
