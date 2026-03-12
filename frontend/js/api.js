@@ -1,6 +1,6 @@
 // frontend/js/api.js - Handles all backend API calls
 
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'https://nove-connect-api.onrender.com/api';
 
 // Store token in localStorage
 const setToken = (token) => {
